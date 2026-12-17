@@ -1,0 +1,915 @@
+panel "Alpha drawer search" {
+  // Niagara-inspired app drawer: recent/frequent strip, starred favorites, OMA/Linux/Android tabs, left/right-handed
+  // alphabetical scrub rail with wave pop-out and floating preview badge, password-protected hidden apps, and full
+  // long-press app actions. Only theme color names are used, so it follows whichever theme is active.
+  meta { description: "A clean Niagara-inspired app drawer with favorites, recent apps, OMA/Linux/Android tabs, reversible wave scrub rail, hidden apps lock, and dock/edit actions"; version: "1.3"; license: "MIT"; category: "drawer"; owl: 32 }
+  asset bag = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjUgNiAzOCAzOCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xNyAxN3YtMmE3IDcgMCAwIDEgMTQgMHYyaC0zdi0yYTQgNCAwIDAgMC04IDB2MnpNMTIuMiAxN2gyMy42YTIuMiAyLjIgMCAwIDEgMi4yIDJsMS41IDE5LjZhMy4yIDMuMiAwIDAgMS0zLjIgMy40SDExLjdhMy4yIDMuMiAwIDAgMS0zLjItMy40TDEwIDE5YTIuMiAyLjIgMCAwIDEgMi4yLTJ6TTI0IDIzLjVxMS4xIDUuNCA2LjUgNi41cS01LjQgMS4xLTYuNSA2LjVxLTEuMS01LjQtNi41LTYuNXE1LjQtMS4xIDYuNS02LjV6Ii8+PC9zdmc+"
+  asset gear = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTkuMTQsMTIuOTRjMC4wNCwtMC4zIDAuMDYsLTAuNjEgMC4wNiwtMC45NGMwLC0wLjMyIC0wLjAyLC0wLjY0IC0wLjA3LC0wLjk0bDIuMDMsLTEuNThjMC4xOCwtMC4xNCAwLjIzLC0wLjQxIDAuMTIsLTAuNjFsLTEuOTIsLTMuMzJjLTAuMTIsLTAuMjIgLTAuMzcsLTAuMjkgLTAuNTksLTAuMjJsLTIuMzksMC45NmMtMC41LC0wLjM4IC0xLjAzLC0wLjcgLTEuNjIsLTAuOTRMMTQuNCwyLjgxYy0wLjA0LC0wLjI0IC0wLjI0LC0wLjQxIC0wLjQ4LC0wLjQxaC0zLjg0Yy0wLjI0LDAgLTAuNDMsMC4xNyAtMC40NywwLjQxTDkuMjUsNS4zNUM4LjY2LDUuNTkgOC4xMiw1LjkyIDcuNjMsNi4yOUw1LjI0LDUuMzNjLTAuMjIsLTAuMDggLTAuNDcsMCAtMC41OSwwLjIyTDIuNzQsOC44N0MyLjYyLDkuMDggMi42Niw5LjM0IDIuODYsOS40OGwyLjAzLDEuNThDNC44NCwxMS4zNiA0LjgsMTEuNjkgNC44LDEyczAuMDIsMC42NCAwLjA3LDAuOTRsLTIuMDMsMS41OGMtMC4xOCwwLjE0IC0wLjIzLDAuNDEgLTAuMTIsMC42MWwxLjkyLDMuMzJjMC4xMiwwLjIyIDAuMzcsMC4yOSAwLjU5LDAuMjJsMi4zOSwtMC45NmMwLjUsMC4zOCAxLjAzLDAuNyAxLjYyLDAuOTRsMC4zNiwyLjU0YzAuMDUsMC4yNCAwLjI0LDAuNDEgMC40OCwwLjQxaDMuODRjMC4yNCwwIDAuNDQsLTAuMTcgMC40NywtMC40MWwwLjM2LC0yLjU0YzAuNTksLTAuMjQgMS4xMywtMC41NiAxLjYyLC0wLjk0bDIuMzksMC45NmMwLjIyLDAuMDggMC40NywwIDAuNTksLTAuMjJsMS45MiwtMy4zMmMwLjEyLC0wLjIyIDAuMDcsLTAuNDcgLTAuMTIsLTAuNjFMMTkuMTQsMTIuOTR6TTEyLDE1LjZjLTEuOTgsMCAtMy42LC0xLjYyIC0zLjYsLTMuNnMxLjYyLC0zLjYgMy42LC0zLjZzMy42LDEuNjIgMy42LDMuNlMxMy45OCwxNS42IDEyLDE1LjZ6Ii8+PC9zdmc+"
+  asset eye = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTIgNUM3IDUgMi43MyA4LjExIDEgMTIuNUMyLjczIDE2Ljg5IDcgMjAgMTIgMjBzOS4yNy0zLjExIDExLTcuNUMyMS4yNyA4LjExIDE3IDUgMTIgNXptMCAxMi41YTUgNSAwIDEgMSAwLTEwYTUgNSAwIDAgMSAwIDEwem0wLThhMyAzIDAgMSAwIDAgNmEzIDMgMCAwIDAgMC02eiIvPjwvc3ZnPg=="
+  asset eyeOff = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMiA0LjI3TDMuMjggM0wyMSAyMC43M0wxOS43MyAyMmwtMi44LTIuOEExMS40IDExLjQgMCAwIDEgMTIgMjBDNyAyMCAyLjczIDE2Ljg5IDEgMTIuNWMuODYtMi4xOCAyLjM0LTQuMDMgNC4yMy01LjMzTDIgNC4yN3pNMTIgN2M1IDAgOS4yNyAzLjExIDExIDcuNWExMS43IDExLjcgMCAwIDEtMi41NSAzLjg1bC0yLjE0LTIuMTRBNSA1IDAgMCAwIDExLjc5IDkuN0w5LjY1IDcuNTVDMTAuNCA3LjIgMTEuMTkgNyAxMiA3em0tNS4yOCA0LjQ0TDguNTQgMTMuMjZhMyAzIDAgMCAwIDMuNyAzLjdsMS44MiAxLjgyQTUgNSAwIDAgMSA2LjcyIDExLjQ0eiIvPjwvc3ZnPg=="
+  keyboard: false
+  opacity: 0.96
+
+  source d = android.drawer
+  source rec = android.recent
+  source ag = android.agents
+  source docks = file("~/.config/omalauncher/widgets/.docks/index.json") json optional
+
+  state menu = ""
+  state menuZone = ""
+  state editMenu = ""
+  state pinMenu = ""
+  state cur = ""
+  state cat = "all" persist
+  state qs = ""
+  state favs = [] persist
+  state hidden = [] persist
+  state hiddenLock = null persist
+  state leftRail = false persist
+  state unlocked = false
+  state authMode = ""
+  state authDraft = ""
+  state authErr = ""
+  state showPass = false
+  state jumpA = -1
+  state jumpB = -1
+  state pick = null
+  state scrubbing = false
+  state scrubY = 0
+  state scrubRaw = ""
+
+  let wide = (screenWidth ?? 400) > 560
+  let raw = query != "" ? query : qs
+  let typed = trim(raw)
+  let searching = typed != ""
+  let activeCat = (cat == "hidden" && hiddenLock != null && !unlocked) ? "all" : cat
+  let abc = "#ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+  let abcList = range(27).map(i => sub(abc, i, i + 1))
+  let availH = max(160, (screenHeight ?? 600) - 200)
+  let railSlot = min(26, availH / 27)
+  let railH = railSlot * 27
+  let rf = clamp(railSlot * 0.58, 7, 11)
+
+  let storeItems = len(d.apps) > 0 ? [{key: "launcher:store", kind: "owl", name: "App Store", label: "App Store", alias: "omalauncher app store", hasIcon: false, initials: "AS", paused: false, dot: false, score: 0, actions: ["pin"], store: true}] : []
+  let rawBase = d.apps.filter(a => a.kind != "shortcut" && a.profile != "work")
+  let allBase = flatten([storeItems, rawBase])
+  let visibleBase = allBase.filter(a => !contains(hidden, a.key))
+  let hiddenApps = allBase.filter(a => contains(hidden, a.key)).sortBy(a => lower(a.name))
+  let omaApps = visibleBase.filter(a => a.kind == "owl")
+  let linuxApps = visibleBase.filter(a => a.kind == "linux")
+  let androidApps = visibleBase.filter(a => a.kind == "android")
+  let cats = [
+    {id: "all", label: "All", n: len(visibleBase)},
+    {id: "owl", label: "Oma", n: len(omaApps)},
+    {id: "linux", label: "Linux", n: len(linuxApps)},
+    {id: "android", label: "Android", n: len(androidApps)}
+  ]
+
+  let apps = (activeCat == "hidden" ? hiddenApps : activeCat == "owl" ? omaApps : activeCat == "linux" ? linuxApps : activeCat == "android" ? androidApps : visibleBase).sortBy(a => lower(a.name))
+  let catByKey = groupBy(apps, a => a.key)
+  let favApps = activeCat == "hidden" ? [] : filter(map(favs, k => first(get(catByKey, k))), a => a != null)
+  let recKeys = activeCat == "hidden" ? [] : unique(flatten([map(rec ?? [], r => r.key), map(apps.filter(a => (a.score ?? 0) > 0 && a.store != true).sortBy(a => -(a.score ?? 0)), a => a.key)]))
+  let recentApps = take(filter(map(recKeys, k => first(get(catByKey, k))), a => a != null && a.store != true), 5)
+
+  let tagged = apps.map((a, i) => {a: a, no: i + 1, L: contains("ABCDEFGHIJKLMNOPQRSTUVWXYZ", upper(sub(a.name, 0, 1))) ? upper(sub(a.name, 0, 1)) : "#"})
+  let letters = sort(unique(tagged.map(t => t.L)))
+  let half = ceil(len(apps) / 2)
+  let groups = letters.map(L => tagged.filter(t => t.L == L)).map(g => {L: g[0].L, items: g, side: g[0].no > half ? 1 : 0})
+  let alphaRows = flatten(groups.map(g => flatten([[{key: "h:" + g.L, head: g.L, n: len(g.items), side: g.side}], g.items.map(t => {key: t.a.key, a: t.a, zone: "list", side: g.side})])))
+  let topRows = flatten([
+    len(recentApps) > 0 ? [{key: "sys:recent", recent: true}] : [],
+    len(favApps) > 0 ? [{key: "h:★", head: "★ favorites", n: len(favApps), fav: true}] : [],
+    favApps.map(a => {key: "fav:" + a.key, a: a, zone: "fav"})
+  ])
+  let rowsA = wide ? flatten([topRows, alphaRows.filter(r => r.side == 0)]) : flatten([topRows, alphaRows])
+  let rowsB = alphaRows.filter(r => r.side == 1)
+  let keysA = rowsA.map(r => r.key)
+  let keysB = rowsB.map(r => r.key)
+
+  let searchPool = flatten([storeItems, d.apps]).filter(a => !contains(hidden, a.key) || (activeCat == "hidden" && (hiddenLock == null || unlocked)))
+  let hits = searching ? rank(searchPool, typed) : []
+  let opens = len(hits) > 0 && strongMatch(hits[0], typed)
+  let chosen = pick ?? (opens ? 0 : -1)
+  let agent = ag.default
+  let scrubHas = scrubRaw != "" && contains(letters, scrubRaw)
+  let scrubCount = scrubHas ? count(tagged, t => t.L == scrubRaw) : 0
+  let bubbleY = clamp(scrubY - railH / 2, -railH / 2 + 28, railH / 2 - 28)
+  let passOk = hiddenLock != null && hash("k1", authDraft) == hiddenLock[0] && hash("k2", authDraft) == hiddenLock[1]
+
+  onKey: {
+    if searching {
+      pick = clamp(chosen + (value == "down" || value == "tab" ? 1 : -1), -1, len(hits) - 1)
+    }
+  }
+  on typed { pick = null; scrubbing = false }
+  enter: searching ? (chosen >= 0 ? "▸ open" : "⏎ ask") : ""
+  onSubmit: {
+    if searching {
+      if chosen >= 0 {
+        qs = ""
+        if hits[chosen].store == true { launcher("store:apps") } else { open(hits[chosen].key) }
+      } else if !linux {
+        launcher("linux")
+      } else {
+        qs = ""
+        ask(value)
+      }
+    }
+  }
+
+  component PillBtn(label, go) {
+    Row {
+      padding: [10, 6]
+      radius: 14 * corners
+      background: alpha(surface, 0.85)
+      onTap: launcher(go)
+      Text { text: label; fontSize: 12; fontWeight: 500; color: muted }
+    }
+  }
+  component Chip(label, tint, active) {
+    Row {
+      padding: [9, 5]
+      radius: 14 * corners
+      background: active ? alpha(accent, 0.16) : alpha(surface, 0.85)
+      border: active ? 1 : 0
+      borderColor: alpha(accent, 0.45)
+      Text { text: label; fontSize: 11; fontWeight: 500; color: tint }
+    }
+  }
+  component Head(L, isFav) {
+    Row {
+      fill: width
+      align: center
+      padding: [8, 14, 4, 4]
+      onPress: { scrubbing = false; if jumpA != -1 { jumpA = -1 }; if jumpB != -1 { jumpB = -1 } }
+      Text { text: L; fontSize: isFav ? 12 : 14; bold: true; color: isFav ? accent : (cur == L ? accent : muted) }
+    }
+  }
+  component AppIcon(a, boxSize, iconSize) {
+    Box {
+      size: boxSize
+      align: topEnd
+      Box {
+        size: boxSize
+        align: center
+        radius: (boxSize / 2) * corners
+        background: (a.store == true || (a.hasIcon && d.monochrome) || !a.hasIcon) ? surface : transparent
+        if a.store == true {
+          Image { src: bag; size: round(boxSize * 0.58); tint: accent; label: a.label }
+        } else if a.hasIcon {
+          Image { src: a.icon; size: d.monochrome ? round(iconSize * 0.68) : iconSize; tint: d.monochrome ? accent : null; label: a.label }
+        } else {
+          Text { text: a.initials; fontSize: 14; bold: true; color: accent }
+        }
+      }
+      if a.dot {
+        Box { size: 9; radius: 5; offset: [-1, 1]; background: accent; border: 2; borderColor: background }
+      }
+    }
+  }
+  component AppPopups(a, zone) {
+    let isFav = contains(favs, a.key)
+    let isHid = contains(hidden, a.key)
+    Popup {
+      visible: menu == a.key && menuZone == zone
+      onDismiss: { menu = ""; menuZone = "" }
+      width: 205
+      gap: 0
+      if !isHid {
+        Text {
+          text: isFav ? "remove favorite" : "★ favorite"
+          fontSize: 15
+          color: isFav ? muted : accent
+          fill: width
+          padding: [12, 12]
+          onTap: {
+            haptic("light")
+            menu = ""
+            menuZone = ""
+            favs = isFav ? favs.filter(k => k != a.key) : flatten([favs, [a.key]])
+          }
+        }
+      }
+      for w in a.actions {
+        let label = w == "pin" ? "add to home" : w == "info" ? "app info" : w == "voice" ? "edit by voice" : w
+        Text { text: label; fontSize: 15; fill: width; padding: [12, 12]; onTap: { menu = ""; menuZone = ""; appAction(w, a.key) } }
+      }
+      if !contains(a.actions, "info") {
+        Text {
+          text: "app info"
+          fontSize: 15
+          fill: width
+          padding: [12, 12]
+          onTap: {
+            menu = ""
+            menuZone = ""
+            let infoApp = first(filter(d.apps ?? [], x => x.kind == "owl" && endsWith(x.key, "app-info.owl")))
+            run("sh -c 'exec ~/.config/omalauncher/widgets/.app-info/app-info-ctl select \"$@\"' _ ${sh(a.key)}")
+            open(infoApp != null ? infoApp.key : "owl:app-info.owl")
+          }
+        }
+      }
+      if len(docks ?? []) > 0 {
+        Text { text: "pin to dock"; fontSize: 15; fill: width; padding: [12, 12]; onTap: { menu = ""; pinMenu = a.key } }
+      }
+      if a.kind == "linux" && !contains(a.actions, "edit") {
+        Text { text: "edit"; fontSize: 15; fill: width; padding: [12, 12]; onTap: { menu = ""; editMenu = a.key } }
+      }
+      Text {
+        text: isHid ? "unhide app" : "hide app"
+        fontSize: 15
+        color: muted
+        fill: width
+        padding: [12, 12]
+        onTap: {
+          haptic("light")
+          menu = ""
+          menuZone = ""
+          hidden = isHid ? hidden.filter(k => k != a.key) : flatten([hidden, [a.key]])
+        }
+      }
+    }
+    Popup {
+      visible: pinMenu == a.key && menuZone == zone
+      position: above
+      onDismiss: { pinMenu = ""; menuZone = "" }
+      width: 210
+      gap: 0
+      Text { text: a.name; style: label; color: muted; padding: [12, 8]; maxLines: 1 }
+      for dk in docks ?? [] key dk.file {
+        let inDock = indexOf(dk.apps ?? [], a.key) >= 0
+        Row {
+          fill: width
+          align: center
+          gap: 8
+          padding: [12, 12]
+          onTap: {
+            haptic("light")
+            pinMenu = ""
+            menuZone = ""
+            run("sh -c 'exec ~/.config/omalauncher/widgets/.docks/dock-ctl \"$@\"' _ toggle ${sh(dk.file)} ${sh(a.key)}")
+          }
+          Text { text: dk.title; fontSize: 15; color: inDock ? accent : foreground; weight: 1; maxLines: 1 }
+          Text { text: inDock ? "✓" : "+"; fontSize: 15; color: inDock ? accent : muted }
+        }
+      }
+    }
+    Popup {
+      visible: editMenu == a.key && menuZone == zone
+      position: above
+      onDismiss: { editMenu = ""; menuZone = "" }
+      width: 210
+      gap: 0
+      Text { text: a.name; style: label; color: muted; padding: [12, 8]; maxLines: 1 }
+      Text {
+        text: "edit with agent"
+        fontSize: 15
+        fill: width
+        padding: [12, 12]
+        onTap: {
+          editMenu = ""
+          menuZone = ""
+          ask("Fix or edit the Linux app ${a.name} (${a.key}): inspect its .desktop file, wrapper script, flags config in ~/.config, and /usr/local/bin if needed.")
+        }
+      }
+      Text {
+        text: "edit .desktop file"
+        fontSize: 15
+        fill: width
+        padding: [12, 12]
+        onTap: {
+          editMenu = ""
+          menuZone = ""
+          run("setsid nohup omalauncher-app-edit desktop ${sh(a.key)} >/dev/null 2>&1 </dev/null &")
+          close()
+        }
+      }
+      Text {
+        text: "edit flags / wrapper"
+        fontSize: 15
+        fill: width
+        padding: [12, 12]
+        onTap: {
+          editMenu = ""
+          menuZone = ""
+          run("setsid nohup omalauncher-app-edit flags ${sh(a.key)} >/dev/null 2>&1 </dev/null &")
+          close()
+        }
+      }
+      Text {
+        text: "test & diagnose"
+        fontSize: 15
+        fill: width
+        padding: [12, 12]
+        onTap: {
+          editMenu = ""
+          menuZone = ""
+          terminal("omalauncher-app-edit test ${sh(a.key)}", "test ${a.name}")
+        }
+      }
+    }
+  }
+  component RecentStrip() {
+    Column {
+      fill: width
+      gap: 4
+      padding: [4, 4, 4, 6]
+      Text { text: "recent"; fontSize: 11; fontWeight: 600; color: muted; padding: [2, 0] }
+      Row {
+        fill: width
+        gap: 6
+        for a in recentApps key "rec:" + a.key {
+          Column {
+            weight: 1
+            align: center
+            gap: 4
+            padding: [4, 6]
+            radius: 14 * corners
+            background: alpha(surface, 0.55)
+            opacity: a.paused ? 0.4 : 1
+            onPress: { scrubbing = false; if jumpA != -1 { jumpA = -1 }; if jumpB != -1 { jumpB = -1 } }
+            onTap: {
+              qs = ""
+              if hiddenLock != null { unlocked = false; if cat == "hidden" { cat = "all" } }
+              open(a.key)
+            }
+            onLongPress: {
+              haptic()
+              editMenu = ""
+              pinMenu = ""
+              menuZone = "recent"
+              menu = a.key
+              run("sh -c 'exec ~/.config/omalauncher/widgets/.docks/dock-ctl refresh'")
+            }
+            AppIcon { a: a; boxSize: 34; iconSize: 32 }
+            Text { text: a.name; fontSize: 10; color: foreground; maxLines: 1; align: center; fill: width }
+            if (menu == a.key || pinMenu == a.key || editMenu == a.key) && menuZone == "recent" {
+              AppPopups { a: a; zone: "recent" }
+            }
+          }
+        }
+        for s in range(0, 5 - len(recentApps)) { Spacer { weight: 1 } }
+      }
+    }
+  }
+  component Track(a, picked, zone) {
+    Row {
+      fill: width
+      height: 52
+      align: center
+      gap: 14
+      padding: [8, 0]
+      radius: 14 * corners
+      background: picked ? alpha(accent, 0.14) : transparent
+      border: picked ? 1 : 0
+      borderColor: accent
+      opacity: a.paused ? 0.4 : 1
+      onPress: { scrubbing = false; if jumpA != -1 { jumpA = -1 }; if jumpB != -1 { jumpB = -1 } }
+      onTap: {
+        qs = ""
+        if hiddenLock != null { unlocked = false; if cat == "hidden" { cat = "all" } }
+        if a.store == true { launcher("store:apps") } else { open(a.key) }
+      }
+      onLongPress: {
+        haptic()
+        editMenu = ""
+        pinMenu = ""
+        menuZone = zone
+        menu = a.key
+        run("sh -c 'exec ~/.config/omalauncher/widgets/.docks/dock-ctl refresh'")
+      }
+      AppIcon { a: a; boxSize: 38; iconSize: 36 }
+      Text { text: a.name; fontSize: 16; fontWeight: 400; maxLines: 1; weight: 1 }
+      if (activeCat == "all" || activeCat == "hidden" || searching) && a.kind != "android" {
+        Text {
+          text: a.kind == "linux" ? "linux" : "oma"
+          fontSize: 10
+          fontWeight: 500
+          color: muted
+          padding: [7, 2]
+          radius: 8 * corners
+          background: alpha(surface, 0.75)
+        }
+      }
+      if (menu == a.key || pinMenu == a.key || editMenu == a.key) && menuZone == zone {
+        AppPopups { a: a; zone: zone }
+      }
+    }
+  }
+  component Side(list, jump, which) {
+    Column {
+      lazy: true
+      weight: 1
+      fill: height
+      gap: 0
+      scroll: jump
+      onPress: { scrubbing = false; if which == 0 { if jumpA != -1 { jumpA = -1 } } else { if jumpB != -1 { jumpB = -1 } } }
+      for r in list key r.key {
+        if r.recent == true {
+          RecentStrip { }
+        } else if r.head != null {
+          Head { L: r.head; isFav: r.fav == true }
+        } else {
+          Track { a: r.a; picked: false; zone: r.zone }
+        }
+      }
+    }
+  }
+  component Rail() {
+    Box {
+      width: 24
+      fill: height
+      align: center
+      ripple: false
+      onTap: { scrubbing = false }
+      Box {
+        width: 24
+        height: railH
+        ripple: false
+        onTap: {
+          scrubbing = false
+          let sy = clamp(y, 0, railH - 0.01)
+          let idx = clamp(floor(sy / railSlot), 0, 26)
+          let rawL = abcList[idx]
+          if len(letters) > 0 {
+            let targetL = contains(letters, rawL) ? rawL : first(letters.sortBy(k => abs(indexOf(abcList, k) - idx)))
+            let idxA = indexOf(keysA, "h:" + targetL)
+            let idxB = indexOf(keysB, "h:" + targetL)
+            if cur != targetL { haptic("light") }
+            cur = targetL
+            if jumpA != idxA { jumpA = idxA }
+            if jumpB != idxB { jumpB = idxB }
+          }
+        }
+        onTouch: {
+          let t = first(touches)
+          if t == null {
+            scrubbing = false
+          } else {
+            let sy = clamp(t.y, 0, railH - 0.01)
+            let idx = clamp(floor(sy / railSlot), 0, 26)
+            let rawL = abcList[idx]
+            let changed = !scrubbing || rawL != scrubRaw
+            scrubbing = true
+            scrubY = sy
+            scrubRaw = rawL
+            if len(letters) > 0 {
+              let targetL = contains(letters, rawL) ? rawL : first(letters.sortBy(k => abs(indexOf(abcList, k) - idx)))
+              let idxA = indexOf(keysA, "h:" + targetL)
+              let idxB = indexOf(keysB, "h:" + targetL)
+              if changed { haptic("light") }
+              cur = targetL
+              if jumpA != idxA { jumpA = idxA }
+              if jumpB != idxB { jumpB = idxB }
+            } else if changed {
+              haptic("light")
+            }
+          }
+        }
+        Column {
+          fill: true
+          gap: 0
+          for i in range(27) {
+            let L = abcList[i]
+            let has = contains(letters, L)
+            let isCur = cur == L
+            let isRaw = scrubbing && scrubRaw == L
+            let cy = (i + 0.5) * railSlot
+            let d = scrubbing ? clamp(abs(scrubY - cy) / (railSlot * 3.5), 0, 1) : 1
+            let wave = scrubbing ? 0.5 * (1 + cos(pi * d)) : 0
+            Box {
+              height: railSlot
+              fill: width
+              align: center
+              radius: 10 * corners
+              offset: [leftRail ? wave * 18 : -wave * 18, 0]
+              scale: 1 + wave * 0.45
+              animate offset: spring(0.85, 700)
+              animate scale: spring(0.85, 700)
+              background: isRaw ? accent : (!scrubbing && isCur ? alpha(accent, 0.2) : transparent)
+              Text {
+                text: L
+                fontSize: rf
+                bold: isRaw || (!scrubbing && isCur)
+                color: isRaw ? background : (!scrubbing && isCur) ? accent : (wave > 0.25 && has) ? accent : has ? alpha(foreground, 0.78) : alpha(muted, 0.45)
+                align: center
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  Box {
+    fill: true
+    Column {
+      fill: true
+      gap: 10
+      padding: [leftRail ? 4 : 16, 14, leftRail ? 16 : 4, 6]
+      Row {
+        fill: width
+        align: center
+        gap: 6
+        padding: [4, 0, 2, 0]
+        Text {
+          text: activeCat == "hidden" ? "hidden apps" : activeCat == "owl" ? "oma apps" : activeCat == "linux" ? "linux apps" : activeCat == "android" ? "android apps" : "all apps"
+          fontSize: 21
+          fontWeight: 600
+          maxLines: 1
+          weight: 1
+          ripple: false
+          onLongPress: {
+            haptic("light")
+            if activeCat == "hidden" {
+              cat = "all"
+              unlocked = false
+              cur = ""
+              jumpA = 0
+              jumpB = 0
+            } else if hiddenLock != null && !unlocked {
+              authMode = "unlock"
+              authDraft = ""
+              authErr = ""
+              showPass = false
+            } else {
+              cat = "hidden"
+              cur = ""
+              scrubbing = false
+              jumpA = 0
+              jumpB = 0
+            }
+          }
+        }
+        Box {
+          onTap: { leftRail = !leftRail; haptic("light") }
+          Chip { label: leftRail ? "L rail" : "R rail"; tint: muted; active: leftRail }
+        }
+        Row {
+          padding: [10, 6]
+          radius: 14 * corners
+          background: alpha(surface, 0.85)
+          onTap: {
+            let myStore = first(filter(d.apps ?? [], x => x.kind == "owl" && endsWith(x.key, "my-store.owl")))
+            open(myStore != null ? myStore.key : "o:my-store.owl")
+          }
+          Text { text: "installed"; fontSize: 12; fontWeight: 500; color: muted }
+        }
+        PillBtn { label: "store"; go: "store:apps" }
+        Box {
+          size: 32
+          radius: 16 * corners
+          background: alpha(surface, 0.85)
+          align: center
+          onTap: launcher("settings")
+          Image { src: gear; size: 16; tint: muted; label: "settings" }
+          Box { visible: d.updates > 0; align: topEnd; size: 32; padding: 5; Box { size: 7; radius: 4; background: red } }
+        }
+      }
+      Row {
+        fill: width
+        align: center
+        gap: 10
+        padding: [14, 2]
+        radius: 22 * corners
+        background: alpha(surface, 0.85)
+        border: 1
+        borderColor: alpha(border, 0.5)
+        Text { text: "⌕"; fontSize: 16; color: muted }
+        Input {
+          text: raw
+          placeholder: "Search apps…"
+          underline: false
+          fontSize: 15
+          clear: true
+          weight: 1
+          onChange: qs = value
+          onSubmit: {
+            if chosen >= 0 {
+              qs = ""
+              if hits[chosen].store == true { launcher("store:apps") } else { open(hits[chosen].key) }
+            } else if !linux {
+              launcher("linux")
+            } else if searching {
+              qs = ""
+              ask(value)
+            }
+          }
+        }
+        Text { text: "${len(apps)}"; fontSize: 11; color: muted; padding: [0, 0, 4, 0] }
+      }
+      if !searching && activeCat != "hidden" {
+        Row {
+          fill: width
+          gap: 6
+          for c in cats key c.id {
+            let active = activeCat == c.id
+            Row {
+              weight: c.id == "android" ? 1.3 : c.id == "linux" ? 1.05 : 0.85
+              align: center
+              justify: center
+              gap: 4
+              padding: [6, 6]
+              radius: 14 * corners
+              background: active ? alpha(accent, 0.16) : alpha(surface, 0.45)
+              border: active ? 1 : 0
+              borderColor: alpha(accent, 0.45)
+              onTap: { cat = c.id; cur = ""; scrubbing = false; jumpA = 0; jumpB = 0; haptic("light") }
+              Text { text: c.label; fontSize: 11; fontWeight: active ? 600 : 400; color: active ? accent : foreground; maxLines: 1 }
+              Text { text: "${c.n}"; fontSize: 10; color: active ? accent : muted; maxLines: 1 }
+            }
+          }
+        }
+      }
+      if !searching && activeCat == "hidden" {
+        Row {
+          fill: width
+          align: center
+          gap: 6
+          padding: [10, 8]
+          radius: 14 * corners
+          background: alpha(surface, 0.7)
+          Text { text: "${len(hiddenApps)} hidden"; fontSize: 12; color: muted; weight: 1 }
+          Box {
+            onTap: { authMode = hiddenLock == null ? "set" : "old"; authDraft = ""; authErr = ""; showPass = false }
+            Chip { label: hiddenLock == null ? "set password" : "change pass"; tint: accent; active: false }
+          }
+          if hiddenLock != null {
+            Box {
+              onTap: { authMode = "remove"; authDraft = ""; authErr = ""; showPass = false }
+              Chip { label: "remove pass"; tint: red; active: false }
+            }
+          }
+          Box {
+            onTap: { unlocked = false; cat = "all"; cur = ""; jumpA = 0; jumpB = 0; haptic("light") }
+            Chip { label: hiddenLock != null ? "lock" : "done"; tint: muted; active: false }
+          }
+        }
+      }
+      if searching {
+        Row {
+          fill: width
+          gap: 6
+          padding: [12, 10]
+          radius: 14 * corners
+          background: chosen == -1 ? alpha(accent, 0.12) : transparent
+          border: chosen == -1 ? 1 : 0
+          borderColor: accent
+          onTap: {
+            if !linux {
+              launcher("linux")
+            } else if agent == null {
+              launcher("agents")
+            } else {
+              ask(typed)
+            }
+          }
+          Text { text: "⏎"; color: chosen == -1 ? accent : muted }
+          Text { text: !linux ? "ask an agent · install linux" : agent == null ? "ask an agent · install one" : "ask ${agent.bin}: ${typed}"; color: chosen == -1 ? foreground : muted; maxLines: 1; weight: 1 }
+        }
+        Column {
+          lazy: true
+          weight: 1
+          gap: 0
+          for a, i in hits key a.key { Track { a: a; picked: i == chosen; zone: "search" } }
+        }
+      } else if len(apps) == 0 {
+        Column {
+          weight: 1
+          fill: width
+          align: center
+          justify: center
+          gap: 10
+          Text {
+            text: activeCat == "hidden" ? "No hidden apps (long-press any app to hide it)" : activeCat == "owl" ? "No Oma apps installed" : activeCat == "linux" ? (linux ? "No Linux apps installed" : "Linux is not installed") : "No Android apps"
+            fontSize: 13
+            color: muted
+            align: center
+          }
+          if activeCat == "owl" {
+            PillBtn { label: "Open App Store"; go: "store:apps" }
+          } else if activeCat == "linux" && !linux {
+            PillBtn { label: "Install Linux"; go: "linux" }
+          }
+        }
+      } else {
+        Box {
+          weight: 1
+          fill: width
+          align: leftRail ? "start" : "end"
+          Row {
+            fill: true
+            gap: 4
+            if leftRail {
+              Rail { }
+            }
+            if wide {
+              Column {
+                weight: 1
+                gap: 4
+                Side { list: rowsA; jump: jumpA; which: 0 }
+              }
+              Box { width: 1; fill: height; background: alpha(border, 0.4) }
+              Column {
+                weight: 1
+                gap: 4
+                Side { list: rowsB; jump: jumpB; which: 1 }
+              }
+            } else {
+              Side { list: rowsA; jump: jumpA; which: 0 }
+            }
+            if !leftRail {
+              Rail { }
+            }
+          }
+          if scrubbing && scrubRaw != "" {
+            Column {
+              size: 56
+              offset: [leftRail ? 44 : -44, bubbleY]
+              align: center
+              justify: center
+              gap: 0
+              radius: 28 * corners
+              background: scrubHas ? accent : surface
+              border: 1
+              borderColor: scrubHas ? accent : alpha(border, 0.7)
+              Text { text: scrubRaw; fontSize: 24; bold: true; color: scrubHas ? background : foreground; align: center }
+              Text { text: scrubHas ? "${scrubCount}" : (cur != "" ? "→ ${cur}" : "0"); fontSize: 9; bold: true; color: scrubHas ? background : muted; align: center }
+            }
+          }
+        }
+      }
+    }
+    if authMode != "" {
+      Box {
+        fill: true
+        background: alpha(background, 0.78)
+        align: center
+        ripple: false
+        onTap: { }
+        Column {
+          width: 300
+          padding: 18
+          gap: 12
+          radius: 20 * corners
+          background: surface
+          border: 1
+          borderColor: alpha(border, 0.6)
+          Text {
+            text: authMode == "unlock" ? "Unlock hidden apps" : authMode == "remove" ? "Confirm password to remove" : authMode == "old" ? "Enter current password" : (hiddenLock != null ? "Enter new password" : "Set hidden apps password")
+            fontSize: 16
+            fontWeight: 600
+          }
+          Row {
+            fill: width
+            align: center
+            gap: 6
+            padding: [12, 4, 8, 4]
+            radius: 12 * corners
+            background: background
+            border: 1
+            borderColor: authErr != "" ? red : alpha(border, 0.6)
+            Input {
+              text: authDraft
+              placeholder: authMode == "old" ? "Current password…" : authMode == "set" && hiddenLock != null ? "New password…" : "Enter password…"
+              password: !showPass
+              focus: true
+              underline: false
+              fontSize: 15
+              weight: 1
+              onChange: { authDraft = value; authErr = "" }
+              onSubmit: {
+                if authMode == "unlock" {
+                  if passOk {
+                    unlocked = true
+                    cat = "hidden"
+                    authMode = ""
+                    authDraft = ""
+                    authErr = ""
+                    showPass = false
+                    cur = ""
+                    jumpA = 0
+                    jumpB = 0
+                  } else {
+                    authErr = "Incorrect password"
+                    haptic("medium")
+                  }
+                } else if authMode == "remove" {
+                  if passOk {
+                    hiddenLock = null
+                    unlocked = false
+                    authMode = ""
+                    authDraft = ""
+                    authErr = ""
+                    showPass = false
+                    haptic("light")
+                  } else {
+                    authErr = "Incorrect password"
+                    haptic("medium")
+                  }
+                } else if authMode == "old" {
+                  if passOk {
+                    authMode = "set"
+                    authDraft = ""
+                    authErr = ""
+                    showPass = false
+                    haptic("light")
+                  } else {
+                    authErr = "Incorrect password"
+                    haptic("medium")
+                  }
+                } else if trim(value) == "" {
+                  authErr = "Password cannot be empty"
+                } else {
+                  hiddenLock = [hash("k1", value), hash("k2", value)]
+                  unlocked = true
+                  cat = "hidden"
+                  authMode = ""
+                  authDraft = ""
+                  authErr = ""
+                  showPass = false
+                  haptic("light")
+                }
+              }
+            }
+            Box {
+              size: 32
+              radius: 16 * corners
+              align: center
+              onTap: { showPass = !showPass; haptic("light") }
+              Image { src: showPass ? eyeOff : eye; size: 18; tint: showPass ? accent : muted; label: showPass ? "hide password" : "show password" }
+            }
+          }
+          if authErr != "" {
+            Text { text: authErr; fontSize: 12; color: red }
+          }
+          Row {
+            fill: width
+            justify: end
+            gap: 8
+            Box {
+              onTap: { authMode = ""; authDraft = ""; authErr = ""; showPass = false }
+              Chip { label: "cancel"; tint: muted; active: false }
+            }
+            Box {
+              onTap: {
+                if authMode == "unlock" {
+                  if passOk {
+                    unlocked = true
+                    cat = "hidden"
+                    authMode = ""
+                    authDraft = ""
+                    authErr = ""
+                    showPass = false
+                    cur = ""
+                    jumpA = 0
+                    jumpB = 0
+                  } else {
+                    authErr = "Incorrect password"
+                    haptic("medium")
+                  }
+                } else if authMode == "remove" {
+                  if passOk {
+                    hiddenLock = null
+                    unlocked = false
+                    authMode = ""
+                    authDraft = ""
+                    authErr = ""
+                    showPass = false
+                    haptic("light")
+                  } else {
+                    authErr = "Incorrect password"
+                    haptic("medium")
+                  }
+                } else if authMode == "old" {
+                  if passOk {
+                    authMode = "set"
+                    authDraft = ""
+                    authErr = ""
+                    showPass = false
+                    haptic("light")
+                  } else {
+                    authErr = "Incorrect password"
+                    haptic("medium")
+                  }
+                } else if trim(authDraft) == "" {
+                  authErr = "Password cannot be empty"
+                } else {
+                  hiddenLock = [hash("k1", authDraft), hash("k2", authDraft)]
+                  unlocked = true
+                  cat = "hidden"
+                  authMode = ""
+                  authDraft = ""
+                  authErr = ""
+                  showPass = false
+                  haptic("light")
+                }
+              }
+              Chip { label: authMode == "unlock" ? "unlock" : authMode == "remove" ? "remove" : authMode == "old" ? "next" : "save"; tint: authMode == "remove" ? red : accent; active: true }
+            }
+          }
+        }
+      }
+    }
+  }
+}
