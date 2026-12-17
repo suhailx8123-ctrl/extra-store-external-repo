@@ -17,3 +17,11 @@ CAVA-style audio visualizer paired with a bottom music player and interactive vo
   <img src="widgets/previews/48-cava-player/07_Screenshot_2026-12-17-10-38-18-31_2b0d9b5698a23ddedc6ff47afda8d405.jpg" width="240" alt="cava player preview 7" />
 </p>
 <!-- OWL-STORE:END:widgets/48-cava-player.owl -->
+
+<!-- OWL-STORE:START:widgets/46-cmatrix.owl -->
+### cmatrix
+
+**Type:** `widget` · **Version:** `v2.0` · **File:** [`widgets/46-cmatrix.owl`](widgets/46-cmatrix.owl)
+
+Native digital rain in the tile with a corner menu for play/stop, color, speed, style and fullscreen
+<!-- OWL-STORE:END:widgets/46-cmatrix.owl -->
